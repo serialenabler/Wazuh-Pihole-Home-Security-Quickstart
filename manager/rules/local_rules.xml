@@ -1,0 +1,92 @@
+<!--
+  Reference Wazuh local rules for home-network security alerts.
+
+  Install by merging these groups into:
+    /var/ossec/etc/rules/local_rules.xml
+
+  Rule IDs are examples. Adjust if they collide with your local rules.
+-->
+
+<group name="local,network_upload,">
+  <rule id="100400" level="12">
+    <match>wazuh-upload-watch: massive_upload</match>
+    <description>Large outbound transfer detected by upload-watch (1 GB threshold)</description>
+    <group>network_upload,massive_upload,</group>
+  </rule>
+</group>
+
+<group name="local,network_probe,mssql,">
+  <rule id="100500" level="12">
+    <regex type="pcre2">wazuh-mssql-probe:.*\bDPT=1433\b</regex>
+    <description>Inbound MSSQL port probe detected (TCP/1433)</description>
+    <group>network_probe,port_scan,mssql,</group>
+  </rule>
+
+  <rule id="100501" level="12">
+    <if_sid>4101</if_sid>
+    <dstport>1433</dstport>
+    <description>Inbound MSSQL port probe detected by Windows Firewall log (TCP/1433)</description>
+    <group>network_probe,port_scan,mssql,windows_firewall,</group>
+  </rule>
+</group>
+
+<group name="local,pihole,dns,">
+  <rule id="100300" level="0">
+    <decoded_as>pihole-dns-query</decoded_as>
+    <description>Pi-hole DNS log event</description>
+    <group>pihole,dns,</group>
+  </rule>
+
+  <rule id="100301" level="7">
+    <decoded_as>pihole-dns-blocked</decoded_as>
+    <description>Pi-hole blocked DNS query: $(dns_query)</description>
+    <group>pihole,dns,blocked,</group>
+  </rule>
+
+  <rule id="100303" level="0">
+    <decoded_as>pihole-dns-query-raw</decoded_as>
+    <description>Pi-hole DNS log event</description>
+    <group>pihole,dns,</group>
+  </rule>
+
+  <rule id="100304" level="7">
+    <decoded_as>pihole-dns-blocked-raw</decoded_as>
+    <description>Pi-hole blocked DNS query: $(dns_query)</description>
+    <group>pihole,dns,blocked,</group>
+  </rule>
+
+  <rule id="100302" level="12">
+    <if_sid>100300,100301,100303,100304</if_sid>
+    <list field="dns_query" lookup="match_key">etc/lists/malicious-ioc/malicious-domains</list>
+    <description>Pi-hole DNS query for known malicious domain: $(dns_query)</description>
+    <group>pihole,dns,malicious_domain,</group>
+  </rule>
+</group>
+
+<group name="local,network_watch,new_device,">
+  <rule id="100100" level="12">
+    <match>wazuh-network-watch: new_device</match>
+    <description>New device detected on home network</description>
+    <group>network_watch,new_device,</group>
+  </rule>
+</group>
+
+<group name="local,av_alert,virus,">
+  <rule id="100200" level="12">
+    <if_sid>62124</if_sid>
+    <description>Antivirus alert: Windows Defender performed an action on a detected threat</description>
+    <group>av_alert,virus,windows_defender,</group>
+  </rule>
+
+  <rule id="100201" level="12">
+    <if_sid>62125</if_sid>
+    <description>Antivirus alert: Windows Defender failed to act on a detected threat</description>
+    <group>av_alert,virus,windows_defender,</group>
+  </rule>
+
+  <rule id="100202" level="12">
+    <if_sid>83002</if_sid>
+    <description>Antivirus alert: Windows Defender took action on unwanted software</description>
+    <group>av_alert,virus,windows_defender,</group>
+  </rule>
+</group>

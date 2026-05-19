@@ -1,0 +1,8 @@
+# Example CDB list for Wazuh lookup rule 100302.
+# Install as /var/ossec/etc/lists/malicious-ioc/malicious-domains
+# Then run: /var/ossec/bin/wazuh-cdb -f /var/ossec/etc/lists/malicious-ioc/malicious-domains
+#
+# Format is one domain per line.
+
+example-malware.test
+bad.example.net

@@ -1,0 +1,10 @@
+# Optional enrichment file used by manager/integrations/custom-high-email.py.
+# Install as /etc/wazuh-network-device-aliases.
+#
+# Supported fields:
+#   ip, mac, hostname, alias, device_type, model, connection_type, connected_ap
+#
+# Values with spaces should be shell-quoted.
+
+ip=192.0.2.10 mac=00:00:5e:00:53:10 hostname=workstation-01 alias="Example workstation" device_type=windows model="Example PC" connection_type=ethernet connected_ap="example-switch"
+ip=192.0.2.36 mac=00:00:5e:00:53:36 hostname=mobile-01 alias="Example phone" device_type=phone model="Example Phone" connection_type=wifi connected_ap="example-ap"

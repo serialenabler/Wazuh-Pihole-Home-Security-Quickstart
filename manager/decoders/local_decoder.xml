@@ -1,0 +1,30 @@
+<!--
+  Reference Pi-hole decoders for /var/ossec/etc/decoders/local_decoder.xml.
+  These handle both agent-parsed syslog and raw dnsmasq lines.
+-->
+
+<decoder name="pihole-dns-blocked">
+  <program_name>dnsmasq|pihole-FTL</program_name>
+  <prematch>blocked</prematch>
+  <regex type="pcre2">blocked\s+(\S+)\s+is\s+(\S+)</regex>
+  <order>dns_query,dstip</order>
+</decoder>
+
+<decoder name="pihole-dns-blocked-raw">
+  <prematch>blocked</prematch>
+  <regex type="pcre2">dnsmasq\[\d+\]:\s+(?:gravity\s+)?blocked\s+(\S+)\s+is\s+(\S+)</regex>
+  <order>dns_query,dstip</order>
+</decoder>
+
+<decoder name="pihole-dns-query">
+  <program_name>dnsmasq|pihole-FTL</program_name>
+  <prematch>query[</prematch>
+  <regex type="pcre2">query\[\S+\]\s+(\S+)\s+from\s+(\S+)</regex>
+  <order>dns_query,srcip</order>
+</decoder>
+
+<decoder name="pihole-dns-query-raw">
+  <prematch>query[</prematch>
+  <regex type="pcre2">dnsmasq\[\d+\]:\s+query\[\S+\]\s+(\S+)\s+from\s+(\S+)</regex>
+  <order>dns_query,srcip</order>
+</decoder>

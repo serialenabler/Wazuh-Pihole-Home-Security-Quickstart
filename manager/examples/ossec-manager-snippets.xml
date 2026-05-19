@@ -1,0 +1,25 @@
+<!--
+  Reference snippets for /var/ossec/etc/ossec.conf on the Wazuh manager.
+  Merge these into an existing ossec.conf instead of replacing the file.
+-->
+
+<!-- Run a local Linux upload watcher on the manager itself. -->
+<localfile>
+  <log_format>command</log_format>
+  <command>/var/ossec/integrations/upload-watch.sh --threshold-bytes 1073741824 --state-file /var/ossec/queue/upload-watch.state</command>
+  <alias>large outbound upload watch</alias>
+  <frequency>300</frequency>
+</localfile>
+
+<!-- Send high severity alerts through the custom formatter. -->
+<integration>
+  <name>custom-high-email</name>
+  <hook_url>you@example.com</hook_url>
+  <level>12</level>
+  <alert_format>json</alert_format>
+</integration>
+
+<!-- Required for the malicious domain CDB list rule. -->
+<ruleset>
+  <list>etc/lists/malicious-ioc/malicious-domains</list>
+</ruleset>
