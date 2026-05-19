@@ -6,3 +6,4 @@ __pycache__/
 *.state
 upload-watch-connections.json
 upload-watch-state.json
+docs/blog-outline.md
